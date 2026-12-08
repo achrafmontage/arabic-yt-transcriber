@@ -1,0 +1,93 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.3999999999999995,
+      "text": "واش بغيتي نمشيو للسوق دابا ولا نتسنا شوية باش نديرو القهوة",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "text": "واش",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.4,
+          "end": 0.8,
+          "text": "بغيتي",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.8,
+          "end": 1.2000000000000002,
+          "text": "نمشيو",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.2000000000000002,
+          "end": 1.6,
+          "text": "للسوق",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.6,
+          "end": 2.0,
+          "text": "دابا",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.0,
+          "end": 2.4,
+          "text": "ولا",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.4,
+          "end": 2.8,
+          "text": "نتسنا",
+          "confidence": 0.3
+        },
+        {
+          "start": 2.8,
+          "end": 3.1999999999999997,
+          "text": "شوية",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.1999999999999997,
+          "end": 3.5999999999999996,
+          "text": "باش",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.5999999999999996,
+          "end": 3.9999999999999996,
+          "text": "نديرو",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.9999999999999996,
+          "end": 4.3999999999999995,
+          "text": "القهوة",
+          "confidence": 0.9
+        }
+      ],
+      "confidence": 0.8454545454545456,
+      "speaker": null,
+      "language": null,
+      "dialect": null,
+      "needs_review": false,
+      "meta": {}
+    }
+  ],
+  "language": "ar",
+  "source": null,
+  "metadata": {
+    "title": "حوار بالدارجة المغربية",
+    "video": {
+      "title": "حوار بالدارجة المغربية",
+      "chapters": [],
+      "tags": []
+    }
+  }
+}

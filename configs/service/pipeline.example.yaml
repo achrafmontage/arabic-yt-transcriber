@@ -1,0 +1,7 @@
+# إعدادات الأنبوب على الخادم (لا يغيّرها المستخدم): النموذج والجودة والتكلفة.
+asr:
+  model: large-v3-turbo        # أسرع من large-v3؛ قارنهما على مجموعتك الذهبية قبل الاختيار
+  compute_type: float16        # int8 على CPU
+  download_root: /models       # volume دائم: لا تُعاد تنزيلات النموذج عند كل إقلاع
+routing:
+  enabled: false               # فعّله فقط بعد أن تجتاز نماذج اللهجات بوابة `ytt train gate`

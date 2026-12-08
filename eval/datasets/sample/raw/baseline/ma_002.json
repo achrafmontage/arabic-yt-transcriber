@@ -1,0 +1,81 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.5999999999999996,
+      "text": "الله يخليك عاود ليا شنوا قلتي ما سمعتك مزيان",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "text": "الله",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.4,
+          "end": 0.8,
+          "text": "يخليك",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.8,
+          "end": 1.2000000000000002,
+          "text": "عاود",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.2000000000000002,
+          "end": 1.6,
+          "text": "ليا",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.6,
+          "end": 2.0,
+          "text": "شنوا",
+          "confidence": 0.45
+        },
+        {
+          "start": 2.0,
+          "end": 2.4,
+          "text": "قلتي",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.4,
+          "end": 2.8,
+          "text": "ما",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.8,
+          "end": 3.1999999999999997,
+          "text": "سمعتك",
+          "confidence": 0.3
+        },
+        {
+          "start": 3.1999999999999997,
+          "end": 3.5999999999999996,
+          "text": "مزيان",
+          "confidence": 0.9
+        }
+      ],
+      "confidence": 0.7833333333333333,
+      "speaker": null,
+      "language": null,
+      "dialect": null,
+      "needs_review": false,
+      "meta": {}
+    }
+  ],
+  "language": "ar",
+  "source": null,
+  "metadata": {
+    "title": "حوار بالدارجة المغربية",
+    "video": {
+      "title": "حوار بالدارجة المغربية",
+      "chapters": [],
+      "tags": []
+    }
+  }
+}

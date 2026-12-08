@@ -1,0 +1,16 @@
+# متغيّرات للقياس الحقيقي (يحتاج صوتاً وGPU). كاش ASR يمنع إعادة التفريغ للمتغيّرات المتشابهة.
+# المرجع يجب أن يتبع سياسة الكتابة نفسها (verbatim)؛ لا تقارن وضع clean بمرجع verbatim.
+variants:
+  baseline:
+    overrides: {}                      # large-v3 + prompt من الميتاداتا + قاموس
+  no_metadata_prompt:
+    overrides: {asr: {use_metadata_prompt: false}}
+  no_glossary:
+    overrides: {postprocess: {glossary: false}}
+  turbo:
+    overrides: {asr: {model: large-v3-turbo}}
+  routed:                              # يتطلب نماذج مختلفة فعلاً في configs/dialects.yaml
+    overrides: {routing: {enabled: true}}
+  # ضع هنا نماذج الدارجة المضبوطة بعد تحويلها إلى CTranslate2:
+  # ma_finetuned:
+  #   overrides: {asr: {model: /content/drive/MyDrive/models/whisper-ma-ct2}}

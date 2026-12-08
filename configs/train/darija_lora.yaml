@@ -1,0 +1,46 @@
+# مثال ضبط LoRA للدارجة المغربية. كل القيم نقاط انطلاق: اضبطها بقياس WER التحقق لا بالتخمين.
+# التشغيل: ytt train run --config configs/train/darija_lora.yaml --data train_ds --golden golden/
+data_dir: train_ds                     # ناتج `ytt review export --exclude-golden golden/`
+golden_dir: golden                     # يُرفض التدريب عند أي تسرّب منها
+output_dir: models/whisper-darija-lora
+
+# turbo أسرع في الاستدلال (مفكِّك أصغر) ويتّسع لـ T4؛ large-v3 أدق عادةً لكنه يحتاج 8-bit أو A100.
+base_model: openai/whisper-large-v3-turbo
+language: arabic
+
+# بيانات لهجات أخرى (مثلاً فصحى/مصرية مراجَعة) تخفّف «النسيان الكارثي». أنشئها بنفس `ytt review export`.
+# replay_dir: train_ds_other
+# replay_ratio: 0.2
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]     # أضف k_proj/out_proj/fc1/fc2 لسعة أكبر (ذاكرة ووقت أكثر)
+
+learning_rate: 3.0e-4                  # LoRA يتحمّل معدلات أعلى من الضبط الكامل؛ راقب WER التحقق
+num_train_epochs: 3
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+warmup_steps: 50
+eval_steps: 200
+save_steps: 200
+early_stopping_patience: 5             # يوقف بعد 5 تقييمات متتالية دون تحسّن WER
+
+# الذاكرة (T4 ~16GB):
+#   float32 + gradient_checkpointing: يناسب small/medium/turbo غالباً
+#   load_in_8bit: true (يتطلب bitsandbytes): لـ large-v3 على T4
+#   bf16: true على A100/L4 بدل fp16
+torch_dtype: float32
+gradient_checkpointing: true
+load_in_8bit: false
+bf16: false
+
+augment:
+  enabled: true
+  p_speed: 0.5
+  p_noise: 0.3
+  p_gain: 0.5
+
+resume: true                           # يستأنف من آخر checkpoint بعد انقطاع Colab
+report_to: [none]                      # أو [wandb]

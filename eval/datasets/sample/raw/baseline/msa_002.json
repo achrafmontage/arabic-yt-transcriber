@@ -1,0 +1,105 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.2,
+      "text": "الحمد لله رب العالمين الرحمن الرحيم ملك يوم الدين إياك نعبد وإياك نستعين",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "text": "الحمد",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.4,
+          "end": 0.8,
+          "text": "لله",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.8,
+          "end": 1.2000000000000002,
+          "text": "رب",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.2000000000000002,
+          "end": 1.6,
+          "text": "العالمين",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.6,
+          "end": 2.0,
+          "text": "الرحمن",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.0,
+          "end": 2.4,
+          "text": "الرحيم",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.4,
+          "end": 2.8,
+          "text": "ملك",
+          "confidence": 0.4
+        },
+        {
+          "start": 2.8,
+          "end": 3.1999999999999997,
+          "text": "يوم",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.1999999999999997,
+          "end": 3.5999999999999996,
+          "text": "الدين",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.5999999999999996,
+          "end": 3.9999999999999996,
+          "text": "إياك",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.9999999999999996,
+          "end": 4.3999999999999995,
+          "text": "نعبد",
+          "confidence": 0.9
+        },
+        {
+          "start": 4.3999999999999995,
+          "end": 4.8,
+          "text": "وإياك",
+          "confidence": 0.9
+        },
+        {
+          "start": 4.8,
+          "end": 5.2,
+          "text": "نستعين",
+          "confidence": 0.9
+        }
+      ],
+      "confidence": 0.8615384615384616,
+      "speaker": null,
+      "language": null,
+      "dialect": null,
+      "needs_review": false,
+      "meta": {}
+    }
+  ],
+  "language": "ar",
+  "source": null,
+  "metadata": {
+    "title": "تفسير سورة الفاتحة",
+    "video": {
+      "title": "تفسير سورة الفاتحة",
+      "chapters": [],
+      "tags": []
+    }
+  }
+}

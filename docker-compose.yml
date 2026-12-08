@@ -1,0 +1,32 @@
+# تشغيل: docker compose up -d --build
+# GPU:    docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+# أنشئ أول مسؤول:  docker compose exec api ytt service create-user --name admin --admin --unlimited
+services:
+  api:
+    build: {context: ., target: api}
+    command: ["ytt", "service", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"   # على الجهاز فقط؛ العالم يصل عبر الوكيل العكسي (TLS) لا مباشرةً
+    volumes:
+      - data:/data
+      - ./configs/service/service.example.yaml:/etc/ytt/service.yaml:ro
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  worker:
+    build: {context: ., target: worker}
+    command: ["ytt", "service", "worker"]
+    volumes:
+      - data:/data              # يشارك قاعدة SQLite مع api (نفس الجهاز، ليس NFS)
+      - models:/models          # كاش النماذج: لا تنزيل عند كل إقلاع
+      - ./configs/service/service.example.yaml:/etc/ytt/service.yaml:ro
+      - ./configs/service/pipeline.example.yaml:/etc/ytt/pipeline.yaml:ro
+    healthcheck: {disable: true}
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+volumes:
+  data:
+  models:

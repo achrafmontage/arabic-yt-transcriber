@@ -1,0 +1,9 @@
+# طبقة GPU فوق docker-compose.yml: يتطلب NVIDIA Container Toolkit على المضيف.
+services:
+  worker:
+    build: {context: ., dockerfile: Dockerfile.gpu}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - {driver: nvidia, count: 1, capabilities: [gpu]}

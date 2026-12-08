@@ -1,0 +1,27 @@
+# خريطة اللهجة ← نموذج ASR. تُستخدم فقط عند routing.enabled: true.
+#
+# backend و model إلزاميان لكل لهجة (load_routes في asr/routing.py). القيم أدناه كلها large-v3
+# عمداً: التوجيه بلا أثر حتى تضع نموذجاً مختلفاً فعلاً لإحدى اللهجات. لا تفعّله قبل أن يُثبت
+# benchmark (eval/variants_full.yaml) أن نموذجاً بعينه يتفوق على تلك اللهجة.
+#
+# مثال بعد ضبط نموذج دارجة وتحويله إلى CTranslate2:
+#   ma:
+#     backend: faster-whisper
+#     model: /content/drive/MyDrive/models/whisper-darija-ct2
+default: msa
+dialects:
+  msa:
+    backend: faster-whisper
+    model: large-v3
+  ma:                         # المغربية (الدارجة)
+    backend: faster-whisper
+    model: large-v3           # TODO: نموذج مضبوط للدارجة المغربية
+  eg:                         # المصرية
+    backend: faster-whisper
+    model: large-v3           # TODO
+  gulf:
+    backend: faster-whisper
+    model: large-v3           # TODO
+  levant:
+    backend: faster-whisper
+    model: large-v3           # TODO

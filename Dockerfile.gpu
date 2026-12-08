@@ -1,0 +1,16 @@
+# عامل GPU. ⚠ لم يُبنَ ولم يُختبر في بيئة التطوير (لا docker فيها). وسم القاعدة مأخوذ من توثيق
+# faster-whisper (CUDA 12 + cuDNN 9): تحقق من أنه ما زال متاحاً وطابق إصدار ctranslate2 المثبَّت.
+FROM nvidia/cuda:12.3.2-cudnn9-runtime-ubuntu22.04
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive \
+    YTT_SETTINGS=/etc/ytt/service.yaml YTT_DATA_DIR=/data HF_HOME=/models/hf
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd --create-home --uid 10001 app && mkdir -p /data /models /etc/ytt \
+    && chown -R app:app /data /models
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY configs ./configs
+RUN pip install -e ".[service,ingest,audio,asr,export]"
+USER app
+CMD ["ytt", "service", "worker"]

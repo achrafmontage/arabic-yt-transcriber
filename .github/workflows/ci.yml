@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev,eval,app,service]"
+      - run: ruff check src tests
+      - run: ruff format --check src tests
+      - run: mypy src
+      - run: pytest --cov=transcriber
+      - run: ytt licenses --project --extras service,export --only-flagged
+        continue-on-error: true  # معلوماتي: يعلّم ما يستحق مراجعة قانونية دون كسر البناء
+
+  eval-regression:
+    # يعيد المعالجة (تطبيع/قاموس/ثقة) على مخرجات ASR محفوظة: حتمي وبلا GPU، ويمنع تراجع الجودة.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev,eval]"
+      - run: >
+          ytt eval run --dataset eval/datasets/sample --variants eval/variants.yaml
+          --from-raw --out reports --check eval/baseline.json --tolerance 0.01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: reports/

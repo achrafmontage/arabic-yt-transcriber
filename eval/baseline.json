@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "baseline": {
+      "overall": 0.1059,
+      "by_dialect": {
+        "eg": 0.1579,
+        "ma": 0.15,
+        "msa": 0.0652
+      }
+    },
+    "no_glossary": {
+      "overall": 0.1176,
+      "by_dialect": {
+        "eg": 0.1579,
+        "ma": 0.15,
+        "msa": 0.087
+      }
+    },
+    "no_postprocess": {
+      "overall": 0.1176,
+      "by_dialect": {
+        "eg": 0.1579,
+        "ma": 0.15,
+        "msa": 0.087
+      }
+    }
+  }
+}

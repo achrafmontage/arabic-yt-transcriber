@@ -1,0 +1,10 @@
+# متغيّرات للتقييم من مخرجات ASR محفوظة (--from-raw): سريعة وحتمية وبلا GPU، وتختبر ما بعد المعالجة.
+variants:
+  baseline:
+    overrides: {}
+  no_glossary:
+    raw_from: baseline
+    overrides: {postprocess: {glossary: false}}
+  no_postprocess:
+    raw_from: baseline
+    overrides: {postprocess: {normalize: false, glossary: false}}

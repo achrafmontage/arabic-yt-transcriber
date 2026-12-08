@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-yt-transcriber"
+version = "0.1.0"
+description = "Professional Arabic (MSA + dialects) speech transcription pipeline for YouTube content"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+ytt = "transcriber.cli:main"
+
+[project.optional-dependencies]
+ingest = ["yt-dlp"]
+audio = ["silero-vad>=5.1"]   # يجلب torch
+asr = ["faster-whisper>=1.0"]
+eval = ["rapidfuzz>=3.0", "jiwer>=3.0"]
+export = ["python-docx"]
+diarize = ["pyannote.audio>=3.1"]   # + HF_TOKEN وقبول شروط النموذج على Hugging Face
+train = ["numpy", "torch", "transformers>=4.40", "peft>=0.10", "accelerate>=0.26", "ctranslate2>=4.0"]
+train-8bit = ["bitsandbytes"]  # لتحميل النماذج الكبيرة 8-bit (GPU)
+service = ["fastapi>=0.110", "uvicorn>=0.27", "python-multipart>=0.0.9"]
+app = ["gradio>=5.0"]  # الواجهة اختُبرت على gradio 6.32
+dev = ["pytest>=8", "pytest-cov", "ruff>=0.4", "mypy>=1.8", "types-PyYAML", "python-docx>=1.1", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+transcriber = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore:.*no_silent_downcasting.*:Warning",  # ضجيج داخلي من gradio/pandas
+    "ignore:The copy keyword is deprecated.*:Warning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form"]  # أسلوب FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"src/transcriber/dialect/lexicon.py" = ["E501"]  # قوائم المعجم الطويلة
+"src/transcriber/service/jobs.py" = ["E501"]  # استعلامات SQL: التقطيع يضرّ بالقراءة
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true

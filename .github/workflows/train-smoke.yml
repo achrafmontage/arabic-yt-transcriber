@@ -1,0 +1,21 @@
+name: train-smoke
+# يدوي: يتحقق من كود التدريب على torch/peft/transformers حقيقية (CPU) دون تنزيل نماذج.
+# لا يغني عن تجربة قصيرة على GPU، لكنه يلتقط أخطاء LoRA والدمج بثمن شبه صفري.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"   # أسبوعياً: يكشف كسر التوافق مع إصدارات المكتبات الجديدة
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev,train]"
+      - run: ytt train smoke
+      - run: pytest tests/test_training_tools.py -k smoke -v

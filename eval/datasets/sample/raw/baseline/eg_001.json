@@ -1,0 +1,93 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.3999999999999995,
+      "text": "احنا رايحين السوق دلوقت عشان نشتري شوية خضار وبعدين نرجع البيت",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "text": "احنا",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.4,
+          "end": 0.8,
+          "text": "رايحين",
+          "confidence": 0.9
+        },
+        {
+          "start": 0.8,
+          "end": 1.2000000000000002,
+          "text": "السوق",
+          "confidence": 0.9
+        },
+        {
+          "start": 1.2000000000000002,
+          "end": 1.6,
+          "text": "دلوقت",
+          "confidence": 0.4
+        },
+        {
+          "start": 1.6,
+          "end": 2.0,
+          "text": "عشان",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.0,
+          "end": 2.4,
+          "text": "نشتري",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.4,
+          "end": 2.8,
+          "text": "شوية",
+          "confidence": 0.9
+        },
+        {
+          "start": 2.8,
+          "end": 3.1999999999999997,
+          "text": "خضار",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.1999999999999997,
+          "end": 3.5999999999999996,
+          "text": "وبعدين",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.5999999999999996,
+          "end": 3.9999999999999996,
+          "text": "نرجع",
+          "confidence": 0.9
+        },
+        {
+          "start": 3.9999999999999996,
+          "end": 4.3999999999999995,
+          "text": "البيت",
+          "confidence": 0.9
+        }
+      ],
+      "confidence": 0.8545454545454546,
+      "speaker": null,
+      "language": null,
+      "dialect": null,
+      "needs_review": false,
+      "meta": {}
+    }
+  ],
+  "language": "ar",
+  "source": null,
+  "metadata": {
+    "title": "حوار بالمصرية",
+    "video": {
+      "title": "حوار بالمصرية",
+      "chapters": [],
+      "tags": []
+    }
+  }
+}

@@ -1,0 +1,103 @@
+# الإعدادات الافتراضية. كل قيمة هنا يمكن تجاوزها من CLI أو من ملف مخصص.
+ingest:
+  workdir: data/work
+  cookies_file: null
+  max_duration_s: null       # مثال: 14400 (4 ساعات) كحد أمان
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  separate_music: false      # Demucs (بطيء، استخدمه للفيديوهات ذات الموسيقى)
+  denoise: false
+
+vad:
+  backend: silero
+  threshold: 0.5
+  min_speech_ms: 250
+  min_silence_ms: 500
+  max_chunk_s: 30            # Whisper يعمل أفضل على مقاطع <= 30 ثانية
+  speech_pad_ms: 200
+  merge_gap_s: 1.0           # دمج المقاطع المتقاربة في chunk واحد (سياق أفضل للنموذج)
+  min_chunk_s: 0.3
+
+asr:
+  backend: faster-whisper
+  model: large-v3
+  device: auto               # auto | cuda | cpu
+  compute_type: float16      # float16 على GPU، int8 على CPU
+  beam_size: 5
+  language: null             # null = اكتشاف تلقائي، أو "ar"
+  initial_prompt: null       # مصطلحات الفيديو تُحقن هنا تلقائياً لاحقاً
+  word_timestamps: true
+  download_root: null        # مثال Colab: /content/drive/MyDrive/models
+  use_metadata_prompt: true  # قارنه بـ false في benchmark الخطوة 6
+  filter_hallucinations: true
+  language_detect_chunks: 3  # تصويت اللغة على أطول N مقاطع بدل الاكتشاف لكل مقطع
+
+writing_policy:
+  mode: verbatim             # verbatim = طبق الأصل | clean = إزالة الحشو والتكرار
+  keep_fillers: true
+  latin_words: keep          # keep = تبقى بحروفها اللاتينية | arabize = تعريب
+  diacritics: false
+  digits: western            # western | arabic_indic
+
+postprocess:
+  normalize: true            # تطبيق writing_policy (تشكيل، أرقام، حشو، علامات ترقيم)
+  glossary: true             # تصحيح الأسماء/المصطلحات من ميتاداتا الفيديو + ملفك
+  glossary_file: null        # YAML: terms / replacements / latin_map
+  glossary_min_similarity: 0.85
+  llm_correction: false      # يُفعَّل بعد اختباره على المجموعة الذهبية
+  llm_max_edit_ratio: 0.15   # أقصى نسبة تغيير مسموحة لكل مقطع
+  low_confidence_threshold: 0.6       # ثقة المقطع
+  low_confidence_word_threshold: 0.4  # ثقة الكلمة (لتظليلها في محرر المراجعة)
+  low_confidence_min_words: 2         # كلمات منخفضة تكفي لتعليم المقطع (عايِرها بـ ytt review calibrate)
+  low_confidence_word_fraction: 0.25  # أو هذه النسبة من كلمات المقطع
+  llm:
+    base_url: null           # مثال: http://localhost:11434/v1 (Ollama) أو خادم vLLM
+    model: null              # مثال: qwen2.5:14b
+    api_key_env: LLM_API_KEY
+    temperature: 0.0
+    batch_size: 8
+    timeout_s: 120
+
+export:
+  formats: [srt, txt, json]  # srt | vtt | txt | json | docx
+  output_dir: outputs
+  max_chars_per_line: 42
+  max_lines: 2
+  max_cue_s: 7.0
+  min_cue_s: 1.0
+  rtl_marks: true            # يحسّن عرض الترقيم العربي في بعض المشغّلات
+  paragraph_gap_s: 2.0
+  txt_timestamps: false
+  highlight_review: true     # DOCX: تظليل المقاطع المشكوك فيها بالأصفر
+  subtitle_speakers: false   # SRT/VTT: بادئة [المتحدث n] عند تغيّر المتحدث
+
+
+routing:
+  enabled: false             # فعّله بعد أن يثبت benchmark أن نموذجاً آخر يتفوق في لهجة بعينها
+  dialects_file: dialects.yaml
+  identifier: lexicon        # lexicon (معجم علامات) | ngram (مصنِّف مدرَّب: ytt dialect train)
+  model_path: null
+  probe_chunks: 3
+  min_confidence: 0.35       # دونها يُستخدم النموذج الافتراضي ويُسجَّل routing.uncertain
+  force_dialect: null        # مثال: ma
+  tag_segments: true
+  segment_min_words: 5
+
+diarization:
+  enabled: false             # يتطلب pyannote + HF_TOKEN وقبول شروط النموذج على Hugging Face
+  backend: pyannote
+  model: pyannote/speaker-diarization-3.1
+  hf_token_env: HF_TOKEN
+  min_speakers: null
+  max_speakers: null
+  label: "المتحدث {n}"
+  min_run_words: 2
+
+review:
+  audit_rate: 0.1            # عيّنة عشوائية من غير المعلَّم تُراجَع أيضاً (لقياس ما فاتته العلامات)
+  order: time                # time | risk
+  seed: 0
+  context_pad_s: 0.3
+  reviewer: reviewer

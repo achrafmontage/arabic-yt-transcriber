@@ -1,0 +1,54 @@
+{
+  "name": "sample (synthetic)",
+  "policy": "verbatim",
+  "items": [
+    {
+      "id": "msa_001",
+      "reference": "references/msa_001.txt",
+      "dialect": "msa",
+      "quality": "clean",
+      "title": "شرح الأربعين النووية الحديث الأول",
+      "notes": "synthetic"
+    },
+    {
+      "id": "msa_002",
+      "reference": "references/msa_002.txt",
+      "dialect": "msa",
+      "quality": "clean",
+      "title": "تفسير سورة الفاتحة",
+      "notes": "synthetic"
+    },
+    {
+      "id": "ma_001",
+      "reference": "references/ma_001.txt",
+      "dialect": "ma",
+      "quality": "clean",
+      "title": "حوار بالدارجة المغربية",
+      "notes": "synthetic"
+    },
+    {
+      "id": "ma_002",
+      "reference": "references/ma_002.txt",
+      "dialect": "ma",
+      "quality": "noisy",
+      "title": "حوار بالدارجة المغربية",
+      "notes": "synthetic"
+    },
+    {
+      "id": "eg_001",
+      "reference": "references/eg_001.txt",
+      "dialect": "eg",
+      "quality": "clean",
+      "title": "حوار بالمصرية",
+      "notes": "synthetic"
+    },
+    {
+      "id": "eg_002",
+      "reference": "references/eg_002.txt",
+      "dialect": "eg",
+      "quality": "phone",
+      "title": "حوار بالمصرية",
+      "notes": "synthetic"
+    }
+  ]
+}

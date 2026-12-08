@@ -1,0 +1,16 @@
+# وكيل عكسي بـ TLS تلقائي (Caddy 2). عدّل النطاق وعنوان IP المسؤول.
+api.example.com {
+	# الحد على الوكيل ضروري: الرفع المجزّأ (chunked) بلا Content-Length يتجاوز فحص التطبيق
+	request_body {
+		max_size 520MB
+	}
+
+	# مسارات المسؤول لعنوانك وحده
+	@admin_blocked {
+		path /v1/admin/*
+		not remote_ip 203.0.113.10
+	}
+	respond @admin_blocked 403
+
+	reverse_proxy 127.0.0.1:8000
+}

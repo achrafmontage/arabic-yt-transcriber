@@ -1,0 +1,22 @@
+# إعدادات الخدمة. انسخه وعدّله: cp configs/service/service.example.yaml service.yaml
+# الأسرار (مفاتيح API) لا توضع هنا أبداً: تُنشأ بـ `ytt service create-user` وتُخزَّن مجزَّأة.
+data_dir: /data                         # قاعدة البيانات + ملفات المهام (يجب أن يكون volume دائماً)
+pipeline_config: /etc/ytt/pipeline.yaml # النموذج والـ routing: قرار الخادم لا المستخدم
+
+max_upload_mb: 500                      # اضبط الحد نفسه (+ هامش) على الوكيل العكسي أيضاً
+default_formats: [srt, txt, json]
+allowed_formats: [srt, vtt, txt, json, docx]
+allow_diarization: false                # ثقيل (pyannote + HF_TOKEN)؛ فعّله عن قصد
+max_glossary_terms: 200
+
+default_quotas:                         # للمستخدمين الجدد؛ يمكن تخصيصها لكل مستخدم
+  monthly_minutes: 600
+  max_file_minutes: 120
+  max_concurrent_jobs: 5
+rate_limit_per_minute: 60               # لكل مستخدم ولكل عملية API (الحد الحقيقي على الوكيل)
+
+lease_seconds: 300                      # مهلة العامل قبل اعتباره ميتاً وإعادة مهمته للطابور
+max_attempts: 3
+retention_hours: 72                     # حذف الصوت والنتائج بعد انتهاء المهمة
+consented_retention_days: 365           # لمهام وافق أصحابها صراحةً على استخدامها للتحسين/التدريب
+cors_origins: []                        # [] = معطّل. ضع نطاق واجهتك فقط إن لزم
