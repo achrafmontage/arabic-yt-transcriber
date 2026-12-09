@@ -1,5 +1,69 @@
 # Arabic YT Transcriber
 
+
+
+**أسرع تثبيت يعمل:** تثبّت ffmpeg على النظام، ثم تنشئ بيئة افتراضية وتثبّت الإضافات الخاصة بالتفريغ. لا تحتاج إلى `[dev]` أو الإضافات الأخرى إلا إذا احتجتها.
+
+### المتطلبات الأساسية
+
+ffmpeg غير موجود ضمن حزم Python، لذا يجب تثبيته على النظام:
+
+```bash
+# Ubuntu / Debian
+sudo apt install ffmpeg
+
+# macOS
+brew install ffmpeg
+
+# Windows
+winget install ffmpeg
+```
+
+### خطوات التثبيت
+
+```bash
+git clone https://github.com/YOUR_USER/arabic-yt-transcriber.git
+cd arabic-yt-transcriber
+
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+pip install -e ".[ingest,audio,asr,export]"
+ytt --help                         # تحقّق من التثبيت
+```
+
+### الإضافات الاختيارية
+
+| الإضافة | متى تحتاجها |
+|---|---|
+| `dev` | لتشغيل الاختبارات (`pytest`) وتطوير الكود |
+| `eval` | لقياس الدقة (WER/CER) عبر `ytt eval run` |
+| `train` | للضبط الدقيق على GPU فقط، وتحتاج torch وtransformers وpeft |
+| `service` | لتشغيل الخدمة التجارية والـ API |
+
+مثال لتثبيت أكثر من إضافة في أمر واحد:
+
+```bash
+pip install -e ".[ingest,audio,asr,export,eval,dev]"
+```
+
+
+
+### ملاحظات مهمة
+
+- **للاختبار السريع بدون torch:** استخدم محلّل VAD بالطاقة بدل النموذج الافتراضي: `ytt prepare lecture.mp3 --vad energy`.
+- **بدون GPU محلي:** افتح `notebooks/00_setup_colab.ipynb` على Colab، فهو يتولى التثبيت بالكامل.
+- **تمييز المتحدثين (`--diarize`):** يحتاج `pip install pyannote.audio` وقبول شروط النموذج على Hugging Face ومتغيّر البيئة `HF_TOKEN`.
+
+
+
+
+
+
+
+
+
+
 نظام تفريغ صوتي عربي احترافي (فصحى + لهجات) من يوتيوب، مبني على أدوات مفتوحة المصدر.
 
 > **الحالة:** قيد البناء — الخطوة 8 من 10 (محرر المراجعة وحلقة التغذية الراجعة).
